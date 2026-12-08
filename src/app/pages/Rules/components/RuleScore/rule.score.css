@@ -1,0 +1,37 @@
+
+.rule-score-display {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e8ebef;
+    border-radius: 7px;
+    background: #fafbfc;
+}
+
+.rule-score-display > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rule-score-display span {
+    color: #7b8492;
+    font-size: 10px;
+}
+
+.rule-score-display strong {
+    color: #20242c;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.rule-score-display > svg {
+    color: #7b8492;
+}
+
+.rule-score-display small {
+    color: #7b8492;
+    font-size: 10px;
+}

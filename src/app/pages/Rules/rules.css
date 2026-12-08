@@ -1,0 +1,72 @@
+@import "./components/RulesHeader/rule.header.css";
+@import "./components/RulesSummary/rule.summary.css";
+@import "./components/RulesFilters/rule.filters.css";
+@import "./components/RulesTable/rule.table.css";
+@import "./components/RuleCategoryTree/rule.category.tree.css";
+@import "./components/RuleDetails/rule.details.css";
+@import "./components/RuleForm/rule.form.css";
+@import "./components/RuleScore/rule.score.css";
+@import "./components/RuleActions/rule.actions.css";
+@import "./components/DeleteRuleDialog/rule.delete.css";
+
+/* Shared page styles */
+.rules-page {
+    min-height: 100%;
+    padding: 28px;
+    background: #f7f8fa;
+    color: #20242c;
+    font-family: Inter, sans-serif;
+}
+
+.rules-page *,
+.rules-page *::before,
+.rules-page *::after {
+    box-sizing: border-box;
+}
+
+.rules-page button,
+.rules-page input,
+.rules-page select,
+.rules-page textarea {
+    font: inherit;
+}
+
+.rules-page-state {
+    padding: 60px 20px;
+    color: #7b8492;
+    text-align: center;
+    font-size: 13px;
+}
+
+.rules-page-state.error,
+.rules-error-banner {
+    color: #b42318;
+}
+
+.rules-error-banner {
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #f4c7c4;
+    border-radius: 7px;
+    background: #fff4f3;
+    font-size: 12px;
+}
+
+.rules-content-grid {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .rules-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .rules-page {
+        padding: 16px;
+    }
+}

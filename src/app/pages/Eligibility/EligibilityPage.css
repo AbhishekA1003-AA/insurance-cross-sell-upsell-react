@@ -1,0 +1,63 @@
+.eligibility-page {
+    width: 100%;
+}
+
+.eligibility-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.eligibility-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.eligibility-summary-card span {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.eligibility-summary-card strong {
+    font-size: 28px;
+}
+
+.eligibility-summary-card.eligible strong {
+    color: var(--color-success);
+}
+
+.eligibility-summary-card.ineligible strong {
+    color: var(--color-error);
+}
+
+.eligibility-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.eligibility-filter {
+    min-width: 180px;
+    padding: 11px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+@media (max-width: 768px) {
+    .eligibility-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .eligibility-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

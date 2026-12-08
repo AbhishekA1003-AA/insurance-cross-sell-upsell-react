@@ -1,0 +1,33 @@
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-active,
+.status-eligible,
+.status-success {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.status-inactive,
+.status-ineligible {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+.status-warning,
+.status-pending {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.status-error {
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}

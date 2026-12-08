@@ -1,0 +1,70 @@
+.settings-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-card {
+    padding: 24px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.settings-card h2 {
+    margin-bottom: 24px;
+    font-size: 17px;
+}
+
+.settings-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.settings-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-item span {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.settings-item strong {
+    overflow-wrap: anywhere;
+}
+
+.settings-status-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--color-success-bg);
+}
+
+.settings-status-indicator {
+    width: 10px;
+    height: 10px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--color-success);
+}
+
+.settings-status-message strong {
+    color: var(--color-success);
+}
+
+.settings-status-message p {
+    margin-top: 6px;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .settings-information-grid {
+        grid-template-columns: 1fr;
+    }
+}

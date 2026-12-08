@@ -1,0 +1,81 @@
+.rules-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.rules-summary-card {
+    min-height: 94px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #e8ebef;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.summary-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+}
+
+.summary-icon.orange {
+    color: #e85d32;
+    background: #fff0e9;
+}
+
+.summary-icon.green {
+    color: #16865b;
+    background: #e8f7f0;
+}
+
+.summary-icon.blue {
+    color: #3574c8;
+    background: #eaf2ff;
+}
+
+.summary-icon.grey {
+    color: #687383;
+    background: #f0f2f5;
+}
+
+.summary-icon.purple {
+    color: #7856bc;
+    background: #f1edfc;
+}
+
+.summary-icon.teal {
+    color: #168a89;
+    background: #e6f7f6;
+}
+
+.rules-summary-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #7b8492;
+    font-size: 11px;
+}
+
+.rules-summary-card strong {
+    color: #20242c;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+@media (max-width: 1200px) {
+    .rules-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .rules-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

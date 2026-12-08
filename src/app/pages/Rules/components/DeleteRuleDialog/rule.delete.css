@@ -1,0 +1,94 @@
+
+.delete-dialog-backdrop {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(22 28 36 / 40%);
+}
+
+.delete-rule-dialog {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 25px;
+    border: 1px solid #e8ebef;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 15px 45px rgb(0 0 0 / 15%);
+    animation: delete-dialog-enter 0.18s ease;
+}
+
+@keyframes delete-dialog-enter {
+    from {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.delete-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #687383;
+    cursor: pointer;
+}
+
+.delete-dialog-close:hover {
+    background: #f0f2f5;
+}
+
+.delete-dialog-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fff0e9;
+    color: #f15d30;
+}
+
+.delete-rule-dialog h2 {
+    margin: 0 0 10px;
+    color: #20242c;
+    font-size: 18px;
+}
+
+.delete-rule-dialog p {
+    color: #66707e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.delete-rule-dialog p strong {
+    color: #303844;
+}
+
+.delete-dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 21px;
+}
+
+.delete-dialog-actions button:disabled,
+.delete-dialog-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
