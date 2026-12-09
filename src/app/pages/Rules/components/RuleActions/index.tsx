@@ -4,8 +4,7 @@ import { Power, PowerOff } from "lucide-react";
 import { toast } from "react-hot-toast";
 
 import type { Rule } from "../../types/rules.types";
-import { useUpdateRule } from "../../hooks/useRules";
-import { getRuleInitialValues } from "../../utils/rules.utils";
+import { useUpdateRuleStatus } from "../../hooks/useRules";
 import "./rule.actions.css";
 
 interface Props {
@@ -15,31 +14,29 @@ interface Props {
 
 export default function RuleActions({ rule, onUpdated }: Props) {
     const [busy, setBusy] = useState(false);
-    const updateMutation = useUpdateRule();
+    const updateStatusMutation = useUpdateRuleStatus();
+
+    const isEnabled = rule.status === "Enabled";
+    const isBusy = busy || updateStatusMutation.isPending;
 
     const toggleStatus = async () => {
-        if (rule.ruleType === "mandatory_gate") {
-            toast.error("Mandatory gate status must follow the gate governance process.");
-            return;
-        }
+        if (isBusy || !rule.isEditable) return;
 
-        const nextStatus = rule.status === "Enabled" ? "Disabled" : "Enabled";
+        const nextStatus = isEnabled ? "Disabled" : "Enabled";
 
         try {
             setBusy(true);
 
-            const current = getRuleInitialValues(rule);
-
-            const updated = await updateMutation.mutateAsync({
+            const updated = await updateStatusMutation.mutateAsync({
                 id: rule.id,
-                payload: {
-                    ...current,
-                    status: nextStatus,
-                },
+                status: nextStatus,
             });
 
             onUpdated?.(updated);
-            toast.success(`Rule ${nextStatus.toLowerCase()} successfully.`);
+
+            toast.success(
+                `Rule ${nextStatus.toLowerCase()} successfully.`,
+            );
         } catch {
             toast.error("Unable to update rule status.");
         } finally {
@@ -50,18 +47,20 @@ export default function RuleActions({ rule, onUpdated }: Props) {
     return (
         <button
             type="button"
-            className="rules-secondary-button"
-            disabled={busy || !rule.isEditable}
+            className={`rule-action-button ${isEnabled ? "disable" : "enable"} ${isBusy ? "is-loading" : ""}`}
+            disabled={isBusy || !rule.isEditable}
             onClick={toggleStatus}
+            aria-busy={isBusy}
         >
-            {rule.status === "Enabled"
-                ? <PowerOff size={15} />
-                : <Power size={15} />}
-            {busy
-                ? "Updating..."
-                : rule.status === "Enabled"
-                    ? "Disable Rule"
-                    : "Enable Rule"}
+            {isEnabled ? (
+                <PowerOff size={15} />
+            ) : (
+                <Power size={15} />
+            )}
+
+            <span>
+                {isEnabled ? "Disable Rule" : "Enable Rule"}
+            </span>
         </button>
     );
 }

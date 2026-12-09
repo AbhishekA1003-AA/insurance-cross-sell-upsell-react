@@ -122,9 +122,7 @@ export default function RulesTable({
 
                                 <td>
                                     <div className="product-tags">
-                                        {rule.productType.length
-                                            ? rule.productType.join(", ")
-                                            : "—"}
+                                        {rule.productType.length ? rule.productType.join(", ") : "—"}
                                     </div>
                                 </td>
 

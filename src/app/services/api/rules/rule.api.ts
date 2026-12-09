@@ -8,6 +8,7 @@ import type {
     RuleFilters,
     RuleListResult,
     RulePayload,
+    RuleStatus,
     RuleSummary,
 } from "@/app/pages/Rules/types/rules.types";
 
@@ -68,6 +69,18 @@ export const rulesApi = {
         const response = await apiClient.patch<ApiResponse<Rule>>(
             `${BASE_URL}/${encodeURIComponent(id)}`,
             payload,
+        );
+
+        return response.data.data;
+    },
+
+    async updateRuleStatus(
+        id: string,
+        status: RuleStatus,
+    ): Promise<Rule> {
+        const response = await apiClient.patch<ApiResponse<Rule>>(
+            `${BASE_URL}/${encodeURIComponent(id)}/status`,
+            { status },
         );
 
         return response.data.data;

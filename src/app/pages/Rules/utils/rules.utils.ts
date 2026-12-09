@@ -37,11 +37,9 @@ export const EMPTY_RULE_FORM: RulePayload = {
     ruleType: "opportunity",
     classification: "cross_sell",
     productType: [],
-    customerScope: "Individual customers",
     priority: "P3",
     matchLogic: "ALL",
     conditionGroups: [EMPTY_CONDITION_GROUP()],
-    criteria: "",
     recommendation: "",
     tags: [],
     status: "Draft",
@@ -82,7 +80,7 @@ export const getClassificationLabel = (
 ): string => {
     if (classification === "cross_sell") return "Cross-sell";
     if (classification === "upsell") return "Upsell";
-    return "Mandatory Gate";
+    return "—";
 };
 
 export const getCategoryLabel = (
@@ -229,7 +227,6 @@ export const getRuleInitialValues = (rule?: Rule): RulePayload => {
         ruleType: rule.ruleType,
         classification: rule.classification,
         productType: [...(rule.productType ?? [])],
-        customerScope: rule.customerScope,
         priority: rule.priority,
         matchLogic: rule.matchLogic,
         conditionGroups: rule.conditionGroups?.length
@@ -238,7 +235,6 @@ export const getRuleInitialValues = (rule?: Rule): RulePayload => {
                 conditions: group.conditions.map((condition) => ({ ...condition })),
             }))
             : [EMPTY_CONDITION_GROUP()],
-        criteria: rule.criteria,
         recommendation: rule.recommendation,
         tags: [...(rule.tags ?? [])],
         status: rule.status,

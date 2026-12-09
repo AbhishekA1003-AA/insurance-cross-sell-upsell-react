@@ -6,6 +6,7 @@ import { rulesService } from "../services/rules.service";
 import type {
     RuleFilters,
     RulePayload,
+    RuleStatus,
 } from "../types/rules.types";
 
 export const RULES_QUERY_KEYS = {
@@ -72,14 +73,54 @@ export const useUpdateRule = () => {
             id: string;
             payload: RulePayload;
         }) => rulesService.updateRule(id, payload),
+
         onSuccess: async (_, variables) => {
             await Promise.all([
+                // Refresh only the rules listing
                 queryClient.invalidateQueries({
-                    queryKey: RULES_QUERY_KEYS.all,
+                    queryKey: RULES_QUERY_KEYS.lists(),
                 }),
+
+                // Refresh summary counts
+                queryClient.invalidateQueries({
+                    queryKey: RULES_QUERY_KEYS.summary,
+                }),
+
+                // Refresh only the updated rule details
                 queryClient.invalidateQueries({
                     queryKey: RULES_QUERY_KEYS.detail(variables.id),
                 }),
+            ]);
+        },
+    });
+};
+
+export const useUpdateRuleStatus = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({
+            id,
+            status,
+        }: {
+            id: string;
+            status: RuleStatus;
+        }) => rulesService.updateRuleStatus(id, status),
+
+        onSuccess: async (updatedRule) => {
+            await Promise.all([
+                queryClient.invalidateQueries({
+                    queryKey: RULES_QUERY_KEYS.lists(),
+                }),
+
+                queryClient.invalidateQueries({
+                    queryKey: RULES_QUERY_KEYS.summary,
+                }),
+
+                queryClient.setQueryData(
+                    RULES_QUERY_KEYS.detail(updatedRule.id),
+                    updatedRule,
+                ),
             ]);
         },
     });

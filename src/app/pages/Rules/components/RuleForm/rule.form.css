@@ -329,73 +329,6 @@
     background: #fff0e9;
 }
 
-.criteria-preview {
-    padding: 14px;
-    border: 1px solid #e8ebef;
-    border-radius: 8px;
-    background: #fafbfc;
-}
-
-.criteria-preview-title {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 13px;
-    color: #303844;
-    font-size: 11px;
-}
-
-.criteria-preview-title span,
-.criteria-group-label {
-    color: #f15d30;
-    font-size: 10px;
-    font-weight: 650;
-}
-
-.criteria-preview-group {
-    padding: 10px;
-    margin-top: 9px;
-    border: 1px solid #e8ebef;
-    border-radius: 6px;
-    background: #fff;
-}
-
-.criteria-group-label {
-    margin-bottom: 9px;
-}
-
-.criteria-preview-condition {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 0;
-    color: #66707e;
-    font-size: 10px;
-}
-
-.criteria-preview-condition b {
-    color: #7b8492;
-    font-weight: 500;
-}
-
-.criteria-preview-condition strong {
-    color: #303844;
-}
-
-.criteria-join {
-    padding: 3px 5px;
-    border-radius: 4px;
-    background: #f1f3f6;
-    color: #657080;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.criteria-text-field {
-    margin-top: 13px;
-}
-
 .rule-form-footer {
     position: sticky;
     bottom: -22px;
@@ -445,5 +378,252 @@
 
     .rule-form-footer {
         bottom: -16px;
+    }
+}
+
+
+/* -----------------------------------------
+   Business Recommendation
+----------------------------------------- */
+
+#rule-recommendation {
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 13px;
+    border: 1px solid #dfe3e8;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #20242c;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#rule-recommendation:focus {
+    border-color: #f15d30;
+    box-shadow: 0 0 0 3px rgb(241 93 48 / 9%);
+}
+
+#rule-recommendation::placeholder {
+    color: #a0a7b1;
+}
+
+/* -----------------------------------------
+   Tag Input
+----------------------------------------- */
+
+.rule-tag-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 7px 10px;
+    border: 1px solid #dfe3e8;
+    border-radius: 7px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rule-tag-input-container:focus-within {
+    border-color: #f15d30;
+    box-shadow: 0 0 0 3px rgb(241 93 48 / 9%);
+}
+
+.rule-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.rule-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    padding: 6px 8px 6px 10px;
+    border: 1px solid #f7d6ca;
+    border-radius: 5px;
+    background: #fff4ef;
+    color: #bd4c2c;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rule-tag-chip button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #bd4c2c;
+    cursor: pointer;
+}
+
+.rule-tag-chip button:hover {
+    background: #fbe0d6;
+}
+
+.rule-tag-chip button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rule-tag-input-container > input {
+    flex: 1 1 150px;
+    width: auto;
+    min-width: 120px;
+    min-height: 30px;
+    padding: 4px 2px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #20242c;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.rule-tag-input-container > input:focus {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}
+
+.rule-tag-input-container > input::placeholder {
+    color: #a0a7b1;
+}
+
+.rule-tag-hint {
+    display: block;
+    margin-top: 7px;
+    color: #858d99;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* -----------------------------------------
+   Unsaved Changes Dialog
+----------------------------------------- */
+
+.rule-discard-backdrop {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(22 28 36 / 48%);
+    animation: rule-dialog-fade-in 0.16s ease-out;
+}
+
+.rule-discard-dialog {
+    width: min(420px, 100%);
+    padding: 25px;
+    border: 1px solid #edf0f2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgb(0 0 0 / 20%);
+    animation: rule-dialog-slide-in 0.18s ease-out;
+}
+
+.rule-discard-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #fff5e5;
+    color: #d18a21;
+}
+
+.rule-discard-dialog h3 {
+    margin: 17px 0 8px;
+    color: #20242c;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.rule-discard-dialog p {
+    margin: 0;
+    color: #737d8b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.rule-discard-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.rules-danger-button {
+    min-height: 36px;
+    padding: 9px 13px;
+    border: 1px solid #d94343;
+    border-radius: 6px;
+    background: #d94343;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rules-danger-button:hover {
+    background: #bd3030;
+}
+
+.rules-danger-button:focus-visible,
+.rule-discard-actions button:focus-visible {
+    outline: 3px solid rgb(241 93 48 / 22%);
+    outline-offset: 2px;
+}
+
+@keyframes rule-dialog-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes rule-dialog-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .rule-discard-dialog {
+        padding: 20px;
+    }
+
+    .rule-discard-actions {
+        flex-direction: column-reverse;
+    }
+
+    .rule-discard-actions button {
+        width: 100%;
     }
 }

@@ -51,7 +51,6 @@ export default function RulesPage() {
     const {
         data: rulesResult,
         isLoading: rulesLoading,
-        isFetching,
         error,
     } = useRules(filters);
 
@@ -167,7 +166,7 @@ export default function RulesPage() {
                     <RulesTable
                         rules={categoryRules}
                         categoryCounts={filters.category ? summary?.categoryCounts?.[filters.category] ?? 0 : summary?.total ?? 0}
-                        loading={rulesLoading || isFetching}
+                        loading={rulesLoading}
                         pagination={pagination}
                         selectedRuleId={selectedRule?.id}
                         onSelect={setSelectedRule}

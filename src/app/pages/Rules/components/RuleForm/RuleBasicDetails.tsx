@@ -58,7 +58,7 @@ export default function RuleBasicDetails({
 
             <div className="form-grid">
                 {/* Rule Name */}
-                <div className="form-field full-width">
+                <div className="form-field">
                     <label htmlFor="rule-name">Rule Name *</label>
                     <input
                         id="rule-name"
@@ -75,6 +75,26 @@ export default function RuleBasicDetails({
                             {errors.name}
                         </span>
                     )}
+                </div>
+
+                {/* Rule Status */}
+                <div className="form-field">
+                    <label htmlFor="rule-status">Rule Status</label>
+                    <select
+                        id="rule-status"
+                        value={values.status}
+                        onChange={(event) =>
+                            onChange({
+                                status: event.target.value as RulePayload["status"],
+                            })
+                        }
+                    >
+                        {options.statuses.map((status) => (
+                            <option key={status} value={status}>
+                                {status}
+                            </option>
+                        ))}
+                    </select>
                 </div>
 
                 {/* Description */}
@@ -152,7 +172,7 @@ export default function RuleBasicDetails({
                     </select>
                 </div>
 
-                {/* Classification */}
+                {/* Opportunity Fields */}
                 {values.ruleType === "opportunity" && (
                     <>
                         <div className="form-field">
@@ -189,7 +209,6 @@ export default function RuleBasicDetails({
                             )}
                         </div>
 
-                        {/* Priority */}
                         <div className="form-field">
                             <label htmlFor="rule-priority">
                                 Priority *
@@ -225,7 +244,7 @@ export default function RuleBasicDetails({
                             )}
                         </div>
 
-                        {/* Calculated Score */}
+                        {/* Calculated Rule Score */}
                         <div className="form-field full-width">
                             <RuleScore
                                 priority={values.priority}
@@ -248,47 +267,6 @@ export default function RuleBasicDetails({
                         </div>
                     </div>
                 )}
-
-                {/* Status */}
-                <div className="form-field">
-                    <label htmlFor="rule-status">
-                        Rule Status
-                    </label>
-                    <select
-                        id="rule-status"
-                        value={values.status}
-                        onChange={(event) =>
-                            onChange({
-                                status: event.target.value as
-                                    RulePayload["status"],
-                            })
-                        }
-                    >
-                        {options.statuses.map((status) => (
-                            <option key={status} value={status}>
-                                {status}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-
-                {/* Customer Scope */}
-                <div className="form-field">
-                    <label htmlFor="rule-customer-scope">
-                        Customer Scope
-                    </label>
-                    <input
-                        id="rule-customer-scope"
-                        type="text"
-                        value={values.customerScope}
-                        onChange={(event) =>
-                            onChange({
-                                customerScope: event.target.value,
-                            })
-                        }
-                        placeholder="Individual customers"
-                    />
-                </div>
 
                 {/* Recommended Products */}
                 <div className="form-field full-width">

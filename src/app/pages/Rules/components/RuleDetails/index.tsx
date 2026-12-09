@@ -171,13 +171,6 @@ export default function RuleDetails({
                             </div>
 
                             <div>
-                                <span>Customer Scope</span>
-                                <strong>
-                                    {rule.customerScope || "—"}
-                                </strong>
-                            </div>
-
-                            <div>
                                 <span>System Rule</span>
                                 <strong>
                                     {rule.isSystemRule ? "Yes" : "No"}
@@ -284,18 +277,6 @@ export default function RuleDetails({
                                 </div>
                             ),
                         )}
-                    </section>
-
-                    {/* Criteria */}
-                    <section className="details-section">
-                        <div className="details-section-heading">
-                            <FileText size={17} />
-                            <h3>Business Criteria</h3>
-                        </div>
-
-                        <p className="details-description">
-                            {rule.criteria || "No criteria description."}
-                        </p>
                     </section>
 
                     {/* Recommendation */}

@@ -60,13 +60,11 @@ export interface Rule {
     ruleType: RuleType;
     classification: RuleClassification;
     productType: string[];
-    customerScope: string;
     priority: RulePriority | null;
     score: number | null;
     status: RuleStatus;
     matchLogic: MatchLogic;
     conditionGroups: RuleConditionGroup[];
-    criteria: string;
     recommendation: string;
     dataDependencies: string[];
     tags: string[];
@@ -182,11 +180,9 @@ export interface RulePayload {
     ruleType: RuleType;
     classification: RuleClassification;
     productType: string[];
-    customerScope: string;
     priority: RulePriority | null;
     matchLogic: MatchLogic;
     conditionGroups: RuleConditionGroup[];
-    criteria: string;
     recommendation: string;
     tags: string[];
     status: RuleStatus;
