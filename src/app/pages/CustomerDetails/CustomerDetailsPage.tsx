@@ -45,6 +45,67 @@ interface ApiResponse<T> {
     data: T;
 }
 
+interface CustomerPayload {
+    customer_id: string;
+    customer_status: string;
+    personal_details: {
+        first_name: string;
+        middle_name: string;
+        last_name: string;
+        date_of_birth: string;
+        gender: string;
+    };
+    contact: {
+        email_id: string;
+        mobile_number: string;
+    };
+    addresses: Array<{ city: string; state: string }>;
+    product_categories_owned: string;
+    policies: Array<{
+        policy_id: string;
+        policy_number: string;
+        plan_name: string;
+        policy_status: string;
+        annualized_premium: number;
+        sum_assured: number;
+    }>;
+    consent: {
+        has_marketing_consent: boolean;
+        channel_preferences: {
+            email: boolean;
+            sms: boolean;
+            whatsapp: boolean;
+        };
+    };
+}
+
+function displayName(customer: CustomerPayload): string {
+    return [
+        customer.personal_details.first_name,
+        customer.personal_details.middle_name,
+        customer.personal_details.last_name,
+    ]
+        .filter(Boolean)
+        .join(" ");
+}
+
+function ageFromDateOfBirth(dateOfBirth: string): number | undefined {
+    if (!dateOfBirth) {
+        return undefined;
+    }
+
+    const born = new Date(dateOfBirth);
+    const today = new Date();
+    let age = today.getFullYear() - born.getFullYear();
+    const month = today.getMonth() - born.getMonth();
+
+    if (month < 0 || (month === 0 && today.getDate() < born.getDate())) {
+        age -= 1;
+    }
+
+    return age;
+}
+
 export default function CustomerDetailsPage() {
     const { customerId } = useParams();
     const navigate = useNavigate();
@@ -52,12 +113,41 @@ export default function CustomerDetailsPage() {
     const customerQuery = useQuery({
         queryKey: ["customer", customerId],
         enabled: Boolean(customerId),
-        queryFn: async () => {
-            const response = await apiClient.get<ApiResponse<Customer>>(
-                `/customers/${customerId}`,
-            );
+        queryFn: async (): Promise<Customer> => {
+            const response = await apiClient.get<
+                ApiResponse<{ customer: CustomerPayload }>
+            >(`/customers/${customerId}`);
 
-            return response.data.data;
+            const customer = response.data.data.customer;
+
+            return {
+                customerId: customer.customer_id,
+                name: displayName(customer),
+                email: customer.contact.email_id || undefined,
+                phone: customer.contact.mobile_number || undefined,
+                age: ageFromDateOfBirth(customer.personal_details.date_of_birth),
+                gender: customer.personal_details.gender,
+                city: customer.addresses[0]?.city,
+                state: customer.addresses[0]?.state,
+                status: customer.customer_status,
+                products: customer.product_categories_owned
+                    ? [customer.product_categories_owned]
+                    : [],
+                policies: customer.policies.map((policy) => ({
+                    policyId: policy.policy_id,
+                    productName: policy.plan_name || "Policy not fetched",
+                    policyNumber: policy.policy_number,
+                    status: policy.policy_status,
+                    premium: policy.annualized_premium,
+                    sumAssured: policy.sum_assured,
+                })),
+                consent: {
+                    marketing: customer.consent.has_marketing_consent,
+                    email: customer.consent.channel_preferences.email,
+                    sms: customer.consent.channel_preferences.sms,
+                    whatsapp: customer.consent.channel_preferences.whatsapp,
+                },
+            };
         },
     });
 
@@ -180,7 +270,14 @@ export default function CustomerDetailsPage() {
                                     <span>{policy.policyNumber ?? policy.policyId}</span>
                                 </div>
 
-                                <StatusBadge status={policy.status ?? "active"} />
+                                <StatusBadge
+                                    status={
+                                        policy.status === "Inforce"
+                                            ? "active"
+                                            : (policy.status ?? "active")
+                                    }
+                                    label={policy.status ?? "Active"}
+                                />
 
                                 <div>
                                     <span>Premium</span>

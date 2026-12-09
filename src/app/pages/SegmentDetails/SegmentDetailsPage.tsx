@@ -42,12 +42,49 @@ export default function SegmentDetailsPage() {
     const segmentQuery = useQuery({
         queryKey: ["segment", segmentId],
         enabled: Boolean(segmentId),
-        queryFn: async () => {
-            const response = await apiClient.get<ApiResponse<Segment>>(
-                `/segments/${segmentId}`,
-            );
+        queryFn: async (): Promise<Segment> => {
+            const response = await apiClient.get<
+                ApiResponse<{
+                    segment: {
+                        id: string;
+                        name: string;
+                        description?: string;
+                        enabled?: boolean;
+                    };
+                    totalCustomers: number;
+                    customers: Array<{
+                        customer: {
+                            customer_id: string;
+                            personal_details: {
+                                first_name: string;
+                                middle_name: string;
+                                last_name: string;
+                            };
+                        };
+                    }>;
+                }>
+            >(`/segments/${segmentId}`);
 
-            return response.data.data;
+            const payload = response.data.data;
+
+            return {
+                segmentId: payload.segment.id,
+                name: payload.segment.name,
+                description: payload.segment.description,
+                status: payload.segment.enabled === false ? "inactive" : "active",
+                customerCount: payload.totalCustomers,
+                conditions: [],
+                customers: payload.customers.map((item) => ({
+                    customerId: item.customer.customer_id,
+                    name: [
+                        item.customer.personal_details.first_name,
+                        item.customer.personal_details.middle_name,
+                        item.customer.personal_details.last_name,
+                    ]
+                        .filter(Boolean)
+                        .join(" "),
+                })),
+            };
         },
     });
 

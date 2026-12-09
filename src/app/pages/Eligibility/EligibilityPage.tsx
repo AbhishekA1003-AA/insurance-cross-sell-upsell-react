@@ -17,8 +17,8 @@ interface EligibilityRecord {
     customerId: string;
     customerName: string;
     eligible: boolean;
-    matchedRules?: string[];
-    matchedSegments?: string[];
+    matchedRules?: unknown[];
+    matchedSegments?: unknown[];
     opportunities?: string[];
     reasons?: string[];
 }
@@ -26,6 +26,26 @@ interface EligibilityRecord {
 interface ApiResponse<T> {
     success: boolean;
     data: T;
+}
+
+interface EligibilityPayload {
+    customers: Array<{
+        customer: {
+            customer_id: string;
+            personal_details: {
+                first_name: string;
+                middle_name: string;
+                last_name: string;
+            };
+        };
+        eligibility: {
+            eligible: boolean;
+            reasons: string[];
+        };
+        matchedRules: unknown[];
+        matchedSegments: unknown[];
+        opportunities: string[];
+    }>;
 }
 
 export default function EligibilityPage() {
@@ -37,11 +57,25 @@ export default function EligibilityPage() {
     const eligibilityQuery = useQuery({
         queryKey: ["eligibility"],
         queryFn: async () => {
-            const response = await apiClient.get<ApiResponse<EligibilityRecord[]>>(
+            const response = await apiClient.get<ApiResponse<EligibilityPayload>>(
                 "/eligibility",
             );
 
-            return response.data.data;
+            return response.data.data.customers.map((item) => ({
+                customerId: item.customer.customer_id,
+                customerName: [
+                    item.customer.personal_details.first_name,
+                    item.customer.personal_details.middle_name,
+                    item.customer.personal_details.last_name,
+                ]
+                    .filter(Boolean)
+                    .join(" "),
+                eligible: item.eligibility.eligible,
+                matchedRules: item.matchedRules,
+                matchedSegments: item.matchedSegments,
+                opportunities: item.opportunities,
+                reasons: item.eligibility.reasons,
+            }));
         },
     });
 

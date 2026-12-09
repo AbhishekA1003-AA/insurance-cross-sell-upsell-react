@@ -19,15 +19,42 @@ interface Customer {
     name: string;
     email?: string;
     phone?: string;
-    age?: number;
-    gender?: string;
     status?: string;
     productCount?: number;
+}
+
+interface CustomerPayload {
+    customer_id: string;
+    customer_status: string;
+    personal_details: {
+        first_name: string;
+        middle_name: string;
+        last_name: string;
+    };
+    contact: {
+        email_id: string;
+        mobile_number: string;
+    };
+    policies: Array<{ plan_name: string }>;
+}
+
+interface CustomersPayload {
+    customers: Array<{ customer: CustomerPayload }>;
 }
 
 interface ApiResponse<T> {
     success: boolean;
     data: T;
+}
+
+function displayName(customer: CustomerPayload): string {
+    return [
+        customer.personal_details.first_name,
+        customer.personal_details.middle_name,
+        customer.personal_details.last_name,
+    ]
+        .filter(Boolean)
+        .join(" ");
 }
 
 export default function CustomersPage() {
@@ -37,14 +64,23 @@ export default function CustomersPage() {
     const customersQuery = useQuery({
         queryKey: ["customers", search],
         queryFn: async () => {
-            const response = await apiClient.get<ApiResponse<Customer[]>>(
+            const response = await apiClient.get<ApiResponse<CustomersPayload>>(
                 "/customers",
                 {
                     params: search ? { search } : undefined,
                 },
             );
 
-            return response.data.data;
+            return response.data.data.customers.map((item) => ({
+                customerId: item.customer.customer_id,
+                name: displayName(item.customer),
+                email: item.customer.contact.email_id || undefined,
+                phone: item.customer.contact.mobile_number || undefined,
+                status: item.customer.customer_status,
+                productCount: item.customer.policies.filter(
+                    (policy) => policy.plan_name,
+                ).length,
+            }));
         },
     });
 
