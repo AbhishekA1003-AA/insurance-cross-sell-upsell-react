@@ -1,8 +1,6 @@
-
 export type RulePriority = "P0" | "P1" | "P2" | "P3" | "P4";
 export type RuleStatus = "Draft" | "Enabled" | "Disabled";
 export type RuleClassification = "cross_sell" | "upsell" | null;
-export type RuleType = "mandatory_gate" | "opportunity";
 export type MatchLogic = "ALL" | "ANY";
 
 export type RuleDataType =
@@ -57,7 +55,6 @@ export interface Rule {
     name: string;
     description: string;
     category: string;
-    ruleType: RuleType;
     classification: RuleClassification;
     productType: string[];
     priority: RulePriority | null;
@@ -111,7 +108,6 @@ export interface RuleBuilderOptions {
     priorities: RulePriorityOption[];
     statuses: RuleStatus[];
     classifications: Exclude<RuleClassification, null>[];
-    ruleTypes: RuleType[];
     operators: Record<RuleDataType, RuleOperator[]>;
 }
 
@@ -119,7 +115,6 @@ export interface RuleFilters {
     search?: string;
     category?: RuleCategoryKey;
     classification?: RuleClassification;
-    ruleType?: RuleType;
     status?: RuleStatus;
     priority?: RulePriority;
     productType?: string;
@@ -140,7 +135,6 @@ export interface RuleListResult {
 }
 
 export interface RuleCategoryCounts {
-    mandatoryGates: number;
     protectionGap: number;
     productGap: number;
     lifeStage: number;
@@ -159,8 +153,6 @@ export interface RuleSummary {
     draft: number;
     crossSell: number;
     upsell: number;
-    mandatoryGates: number;
-    opportunityRules: number;
     categoryCounts: RuleCategoryCounts;
 }
 
@@ -177,7 +169,6 @@ export interface RulePayload {
     name: string;
     description: string;
     category: string;
-    ruleType: RuleType;
     classification: RuleClassification;
     productType: string[];
     priority: RulePriority | null;

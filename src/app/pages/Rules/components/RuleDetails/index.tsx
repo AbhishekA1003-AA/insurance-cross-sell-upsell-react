@@ -20,6 +20,7 @@ import {
     getClassificationLabel,
     getMatchLogicLabel,
     getOperatorLabel,
+    getProductLabel,
 } from "../../utils/rules.utils";
 
 import RuleActions from "../RuleActions";
@@ -42,11 +43,6 @@ export default function RuleDetails({
     onDelete,
     onUpdated,
 }: Props) {
-    const getProductLabel = (value: string) =>
-        options.products.find(
-            (product) => product.value === value,
-        )?.label ?? value;
-
     const formatDate = (date?: string) => {
         if (!date) return "—";
 
@@ -134,15 +130,6 @@ export default function RuleDetails({
 
                         <div className="details-grid">
                             <div>
-                                <span>Rule Type</span>
-                                <strong>
-                                    {rule.ruleType === "mandatory_gate"
-                                        ? "Mandatory Gate"
-                                        : "Opportunity"}
-                                </strong>
-                            </div>
-
-                            <div>
                                 <span>Classification</span>
                                 <strong>
                                     {getClassificationLabel(
@@ -197,7 +184,7 @@ export default function RuleDetails({
                             {rule.productType.length > 0 ? (
                                 rule.productType.map((product) => (
                                     <span key={product}>
-                                        {getProductLabel(product)}
+                                        {getProductLabel(options, product)}
                                     </span>
                                 ))
                             ) : (

@@ -2,6 +2,7 @@
 import type {
     MatchLogic,
     Rule,
+    RuleBuilderOptions,
     RuleCondition,
     RuleConditionGroup,
     RuleDataType,
@@ -34,7 +35,6 @@ export const EMPTY_RULE_FORM: RulePayload = {
     name: "",
     description: "",
     category: "",
-    ruleType: "opportunity",
     classification: "cross_sell",
     productType: [],
     priority: "P3",
@@ -139,18 +139,8 @@ export const validateRuleForm = (
     if (!values.name.trim()) errors.name = "Rule name is required.";
     if (!values.category) errors.category = "Select a category.";
 
-    if (values.ruleType === "opportunity" && !values.classification) {
-        errors.classification = "Select a classification.";
-    }
-
-    if (values.ruleType === "opportunity" && !values.priority) {
+    if (!values.priority) {
         errors.priority = "Select a priority.";
-    }
-
-    if (values.ruleType === "mandatory_gate") {
-        if (values.priority !== null) {
-            errors.priority = "Mandatory gates cannot have a priority.";
-        }
     }
 
     if (!values.conditionGroups.length) {
@@ -196,9 +186,8 @@ export const findRuleById = (
 
 export const getRulePayload = (values: RulePayload): RulePayload => ({
     ...values,
-    priority: values.ruleType === "mandatory_gate" ? null : values.priority,
-    classification:
-        values.ruleType === "mandatory_gate" ? null : values.classification,
+    priority: values.priority ?? null,
+    classification: values.classification ?? null,
     productType: values.productType ?? [],
     tags: values.tags ?? [],
     conditionGroups: values.conditionGroups.map((group) => ({
@@ -224,10 +213,9 @@ export const getRuleInitialValues = (rule?: Rule): RulePayload => {
         name: rule.name,
         description: rule.description,
         category: rule.category,
-        ruleType: rule.ruleType,
-        classification: rule.classification,
+        classification: rule.classification ?? null,
         productType: [...(rule.productType ?? [])],
-        priority: rule.priority,
+        priority: rule.priority ?? null,
         matchLogic: rule.matchLogic,
         conditionGroups: rule.conditionGroups?.length
             ? rule.conditionGroups.map((group) => ({
@@ -261,5 +249,6 @@ export const getOperatorLabel = (operator: RuleOperator): string => {
     return labels[operator];
 };
 
-export const getMatchLogicLabel = (logic: MatchLogic): string =>
-    logic === "ALL" ? "All conditions must match" : "Any condition can match";
+export const getMatchLogicLabel = (logic: MatchLogic): string => logic === "ALL" ? "All conditions must match" : "Any condition can match";
+
+export const getProductLabel = (options: RuleBuilderOptions, value: string): string => options.products.find((product) => product.value === value)?.label ?? value;

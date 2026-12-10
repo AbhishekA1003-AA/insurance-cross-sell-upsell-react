@@ -19,18 +19,6 @@ export default function RuleBasicDetails({
     errors,
     onChange,
 }: Props) {
-    const handleRuleTypeChange = (
-        ruleType: RulePayload["ruleType"],
-    ) => {
-        onChange({
-            ruleType,
-            classification:
-                ruleType === "mandatory_gate" ? null : "cross_sell",
-            priority:
-                ruleType === "mandatory_gate" ? null : "P3",
-        });
-    };
-
     const handleProductChange = (
         productValue: string,
         checked: boolean,
@@ -148,125 +136,82 @@ export default function RuleBasicDetails({
                     )}
                 </div>
 
-                {/* Rule Type */}
                 <div className="form-field">
-                    <label htmlFor="rule-type">
-                        Rule Type *
+                    <label htmlFor="rule-classification">
+                        Classification *
                     </label>
                     <select
-                        id="rule-type"
-                        value={values.ruleType}
+                        id="rule-classification"
+                        value={values.classification ?? ""}
                         onChange={(event) =>
-                            handleRuleTypeChange(
-                                event.target.value as RulePayload["ruleType"],
-                            )
+                            onChange({
+                                classification: event.target.value as
+                                    RulePayload["classification"],
+                            })
                         }
                     >
-                        {options.ruleTypes.map((type) => (
-                            <option key={type} value={type}>
-                                {type === "mandatory_gate"
-                                    ? "Mandatory Gate"
-                                    : "Opportunity"}
+                        <option value="">
+                            Select classification
+                        </option>
+
+                        {options.classifications.map((item) => (
+                            <option key={item} value={item}>
+                                {item === "cross_sell"
+                                    ? "Cross-sell"
+                                    : "Upsell"}
                             </option>
                         ))}
                     </select>
+
+                    {errors.classification && (
+                        <span className="field-error">
+                            {errors.classification}
+                        </span>
+                    )}
                 </div>
 
-                {/* Opportunity Fields */}
-                {values.ruleType === "opportunity" && (
-                    <>
-                        <div className="form-field">
-                            <label htmlFor="rule-classification">
-                                Classification *
-                            </label>
-                            <select
-                                id="rule-classification"
-                                value={values.classification ?? ""}
-                                onChange={(event) =>
-                                    onChange({
-                                        classification: event.target.value as
-                                            RulePayload["classification"],
-                                    })
-                                }
+                <div className="form-field">
+                    <label htmlFor="rule-priority">
+                        Priority *
+                    </label>
+                    <select
+                        id="rule-priority"
+                        value={values.priority ?? ""}
+                        onChange={(event) =>
+                            onChange({
+                                priority: event.target.value as
+                                    RulePayload["priority"],
+                            })
+                        }
+                    >
+                        <option value="">
+                            Select priority
+                        </option>
+
+                        {options.priorities.map((priority) => (
+                            <option
+                                key={priority.value}
+                                value={priority.value}
                             >
-                                <option value="">
-                                    Select classification
-                                </option>
+                                {priority.label}
+                            </option>
+                        ))}
+                    </select>
 
-                                {options.classifications.map((item) => (
-                                    <option key={item} value={item}>
-                                        {item === "cross_sell"
-                                            ? "Cross-sell"
-                                            : "Upsell"}
-                                    </option>
-                                ))}
-                            </select>
+                    {errors.priority && (
+                        <span className="field-error">
+                            {errors.priority}
+                        </span>
+                    )}
+                </div>
 
-                            {errors.classification && (
-                                <span className="field-error">
-                                    {errors.classification}
-                                </span>
-                            )}
-                        </div>
-
-                        <div className="form-field">
-                            <label htmlFor="rule-priority">
-                                Priority *
-                            </label>
-                            <select
-                                id="rule-priority"
-                                value={values.priority ?? ""}
-                                onChange={(event) =>
-                                    onChange({
-                                        priority: event.target.value as
-                                            RulePayload["priority"],
-                                    })
-                                }
-                            >
-                                <option value="">
-                                    Select priority
-                                </option>
-
-                                {options.priorities.map((priority) => (
-                                    <option
-                                        key={priority.value}
-                                        value={priority.value}
-                                    >
-                                        {priority.label}
-                                    </option>
-                                ))}
-                            </select>
-
-                            {errors.priority && (
-                                <span className="field-error">
-                                    {errors.priority}
-                                </span>
-                            )}
-                        </div>
-
-                        {/* Calculated Rule Score */}
-                        <div className="form-field full-width">
-                            <RuleScore
-                                priority={values.priority}
-                                priorities={options.priorities}
-                            />
-                        </div>
-                    </>
-                )}
-
-                {/* Mandatory Gate Information */}
-                {values.ruleType === "mandatory_gate" && (
-                    <div className="form-field full-width">
-                        <div className="mandatory-gate-notice">
-                            <strong>Mandatory Gate</strong>
-                            <span>
-                                Mandatory gates are hard eligibility
-                                conditions. They do not have a priority
-                                or opportunity score.
-                            </span>
-                        </div>
-                    </div>
-                )}
+                {/* Calculated Rule Score */}
+                <div className="form-field full-width">
+                    <RuleScore
+                        priority={values.priority}
+                        priorities={options.priorities}
+                    />
+                </div>
 
                 {/* Recommended Products */}
                 <div className="form-field full-width">

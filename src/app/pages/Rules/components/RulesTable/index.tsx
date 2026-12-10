@@ -9,12 +9,14 @@ import {
 
 import type {
     Rule,
+    RuleBuilderOptions,
     RulePagination,
 } from "../../types/rules.types";
 
 import {
     getClassificationLabel,
     getPriorityClass,
+    getProductLabel,
     getStatusClass,
 } from "../../utils/rules.utils";
 
@@ -22,6 +24,7 @@ import "./rule.table.css";
 
 interface Props {
     rules: Rule[];
+    options: RuleBuilderOptions;
     categoryCounts: number;
     loading: boolean;
     pagination?: RulePagination;
@@ -34,6 +37,7 @@ interface Props {
 
 export default function RulesTable({
     rules,
+    options,
     categoryCounts,
     loading,
     pagination,
@@ -122,7 +126,7 @@ export default function RulesTable({
 
                                 <td>
                                     <div className="product-tags">
-                                        {rule.productType.length ? rule.productType.join(", ") : "—"}
+                                        {rule.productType.length ? rule.productType.map((product) => getProductLabel(options, product)).join(", ") : "—"}
                                     </div>
                                 </td>
 

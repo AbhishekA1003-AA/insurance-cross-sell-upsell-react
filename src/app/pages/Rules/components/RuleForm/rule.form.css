@@ -181,27 +181,6 @@
     font-size: 10px;
 }
 
-.mandatory-gate-notice {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 12px;
-    border: 1px solid #f2dfb9;
-    border-radius: 7px;
-    background: #fff9eb;
-}
-
-.mandatory-gate-notice strong {
-    color: #9b641e;
-    font-size: 11px;
-}
-
-.mandatory-gate-notice span {
-    color: #806b48;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
 .product-checkbox-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

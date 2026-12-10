@@ -29,7 +29,6 @@ const initialFilters: RuleFilters = {
     search: "",
     category: undefined,
     classification: null,
-    ruleType: undefined,
     status: undefined,
     priority: undefined,
     productType: "",
@@ -165,6 +164,7 @@ export default function RulesPage() {
                 <section className="rules-main-content">
                     <RulesTable
                         rules={categoryRules}
+                        options={options}
                         categoryCounts={filters.category ? summary?.categoryCounts?.[filters.category] ?? 0 : summary?.total ?? 0}
                         loading={rulesLoading}
                         pagination={pagination}
