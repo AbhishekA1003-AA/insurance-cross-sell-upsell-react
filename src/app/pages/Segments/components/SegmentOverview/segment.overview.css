@@ -1,0 +1,66 @@
+.segment-overview {
+    width: 100%;
+}
+
+.segment-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.segment-section-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.segment-section-heading p {
+    margin: 5px 0 0;
+    color: #788397;
+    font-size: 13px;
+}
+
+.segment-overview__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.segment-overview__card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.segment-overview__label {
+    color: #778196;
+    font-size: 13px;
+}
+
+.segment-overview__value {
+    color: #172033;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.segment-overview__value--status {
+    font-size: 20px;
+    text-transform: capitalize;
+}
+
+.segment-overview__hint {
+    color: #929bad;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .segment-overview__grid {
+        grid-template-columns: 1fr;
+    }
+}

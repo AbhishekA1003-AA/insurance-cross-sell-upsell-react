@@ -1,0 +1,33 @@
+
+.segment-table-row td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf0f4;
+    color: #475467;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.segment-table-row__name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.segment-table-row__name strong {
+    color: #263248;
+    font-weight: 600;
+}
+
+.segment-table-row__name span {
+    max-width: 350px;
+    overflow: hidden;
+    color: #8993a4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.segment-table-row a {
+    color: #315fbd;
+    font-weight: 600;
+    text-decoration: none;
+}

@@ -1,0 +1,20 @@
+
+.segment-customer-count {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px 20px;
+    border: 1px solid #e8ecf2;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.segment-customer-count span {
+    color: #788397;
+    font-size: 12px;
+}
+
+.segment-customer-count strong {
+    color: #172033;
+    font-size: 24px;
+}

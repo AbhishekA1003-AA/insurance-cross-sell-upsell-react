@@ -1,0 +1,39 @@
+
+.segment-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 220px;
+    height: 40px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid #dfe4ec;
+    border-radius: 8px;
+}
+
+.segment-search > span {
+    color: #8993a4;
+    font-size: 20px;
+}
+
+.segment-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: #263248;
+    font: inherit;
+    font-size: 13px;
+}
+
+.segment-search input::placeholder {
+    color: #a0a8b5;
+}
+
+.segment-search button {
+    border: 0;
+    background: transparent;
+    color: #8993a4;
+    font-size: 20px;
+    cursor: pointer;
+}

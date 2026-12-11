@@ -1,0 +1,14 @@
+
+.segment-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.segment-actions a {
+    color: #315fbd;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}

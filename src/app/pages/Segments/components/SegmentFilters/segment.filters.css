@@ -1,0 +1,22 @@
+
+.segment-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.segment-filters select,
+.segment-filters button {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #dfe4ec;
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.segment-filters button:hover {
+    background: #f7f9fc;
+}

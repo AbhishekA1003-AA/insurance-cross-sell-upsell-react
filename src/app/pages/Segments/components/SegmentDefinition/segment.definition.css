@@ -1,0 +1,53 @@
+
+.segment-definition {
+    width: 100%;
+}
+
+.segment-definition__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 20px;
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 12px;
+}
+
+.segment-definition__item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.segment-definition__item span,
+.segment-definition__description span {
+    color: #818b9d;
+    font-size: 12px;
+}
+
+.segment-definition__item strong {
+    color: #263248;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.segment-definition__description {
+    grid-column: 1 / -1;
+    padding: 17px 0;
+}
+
+.segment-definition__description p {
+    margin: 8px 0 0;
+    color: #4e5a6d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .segment-definition__content {
+        grid-template-columns: 1fr;
+    }
+}

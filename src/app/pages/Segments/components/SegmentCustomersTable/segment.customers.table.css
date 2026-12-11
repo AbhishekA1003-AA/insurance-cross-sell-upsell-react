@@ -1,0 +1,66 @@
+
+.segment-customers-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8ecf2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.segment-customers-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.segment-customers-table th {
+    padding: 14px 16px;
+    background: #f8f9fb;
+    border-bottom: 1px solid #e8ecf2;
+    color: #778196;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.segment-customers-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+    color: #475467;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.segment-customers-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.segment-customers-table__clickable {
+    cursor: pointer;
+}
+
+.segment-customers-table__clickable:hover {
+    background: #f8faff;
+}
+
+.segment-customers-table td button {
+    padding: 6px 11px;
+    border: 1px solid #dce5f6;
+    border-radius: 6px;
+    background: #f4f7fd;
+    color: #315fbd;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.segment-customers-table__empty {
+    padding: 35px 20px;
+    border: 1px dashed #dce2eb;
+    border-radius: 12px;
+    background: #fff;
+    color: #8993a4;
+    text-align: center;
+    font-size: 13px;
+}

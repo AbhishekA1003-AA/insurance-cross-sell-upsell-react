@@ -18,17 +18,10 @@ const CustomerDetailsPage = lazy(
     () => import("@/app/pages/CustomerDetails/CustomerDetailsPage"),
 );
 
-const SegmentsPage = lazy(
-    () => import("@/app/pages/Segments/SegmentsPage"),
-);
-
-const SegmentDetailsPage = lazy(
-    () => import("@/app/pages/SegmentDetails/SegmentDetailsPage"),
-);
-
-const RulesPage = lazy(
-    () => import("@/app/pages/Rules/index"),
-);
+const RulesPage = lazy(() => import("@/app/pages/Rules"));
+const SegmentsPage = lazy(() => import("@/app/pages/Segments"));
+const SegmentDetails = lazy(() => import("@/app/pages/Segments/SegmentDetails"));
+const SegmentCustomers = lazy(() => import("@/app/pages/Segments/SegmentCustomers"));
 
 const RuleDetailsPage = lazy(
     () => import("@/app/pages/RuleDetails/RuleDetailsPage"),
@@ -86,7 +79,12 @@ export function AppRoutes() {
 
                     <Route
                         path={ROUTES.SEGMENT_DETAILS}
-                        element={<SegmentDetailsPage />}
+                        element={<SegmentDetails />}
+                    />
+
+                    <Route
+                        path={ROUTES.SEGMENT_CUSTOMERS}
+                        element={<SegmentCustomers />}
                     />
 
                     <Route

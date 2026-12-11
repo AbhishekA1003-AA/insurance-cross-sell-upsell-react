@@ -1,0 +1,235 @@
+.create-segment-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 29, 45, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.create-segment-modal {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 1px solid #e9edf2;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(20, 35, 60, 0.2);
+}
+
+.create-segment-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 24px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.create-segment-modal__header h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.create-segment-modal__header p {
+    margin: 5px 0 0;
+    color: #8993a4;
+    font-size: 12px;
+}
+
+.create-segment-modal__close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: #f4f5f7;
+    color: #647084;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.create-segment-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 23px 24px;
+}
+
+.create-segment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+}
+
+.create-segment-modal__body label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.create-segment-modal__body label > span {
+    color: #df5730;
+}
+
+.create-segment-modal__body input,
+.create-segment-modal__body select,
+.create-segment-modal__body textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 41px;
+    padding: 10px 12px;
+    border: 1px solid #dfe4eb;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #273044;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.create-segment-modal__body input:focus,
+.create-segment-modal__body select:focus,
+.create-segment-modal__body textarea:focus {
+    border-color: #f07843;
+    box-shadow: 0 0 0 3px rgba(240, 90, 26, 0.09);
+}
+
+.create-segment-description {
+    width: 100%;
+}
+
+.create-segment-description textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.create-segment-description small {
+    align-self: flex-end;
+    color: #98a1af;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.create-segment-error {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 7px;
+    background: #fff2f0;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.create-segment-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 24px;
+    border-top: 1px solid #edf0f3;
+}
+
+.create-segment-modal__footer button,
+.create-segment-confirm button {
+    min-height: 39px;
+    padding: 0 17px;
+    border: 1px solid #dfe4eb;
+    border-radius: 7px;
+    background: #fff;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.create-segment-modal__footer button[type="submit"] {
+    border-color: #f05a1a;
+    background: #f05a1a;
+    color: #fff;
+}
+
+.create-segment-modal button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Unsaved changes confirmation */
+.create-segment-confirm-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: inherit;
+    background: rgba(20, 29, 45, 0.38);
+}
+
+.create-segment-confirm {
+    width: min(390px, 100%);
+    padding: 25px;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+}
+
+.create-segment-confirm__icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 13px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff2e9;
+    color: #e85b20;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.create-segment-confirm h3 {
+    margin: 0;
+    color: #202838;
+    font-size: 17px;
+}
+
+.create-segment-confirm p {
+    margin: 9px 0 20px;
+    color: #778196;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.create-segment-confirm > div:last-child {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.create-segment-confirm button:last-child {
+    border-color: #df5630;
+    background: #df5630;
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .create-segment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .create-segment-modal__header,
+    .create-segment-modal__body,
+    .create-segment-modal__footer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+}
